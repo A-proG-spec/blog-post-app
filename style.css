@@ -1,0 +1,658 @@
+/* ========== NEUMORPHISM THEME ========== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ========== VARIABLES ========== */
+:root {
+  --header-height: 60px;
+  
+  /* Soft, warm base colors */
+  --primary-color: #f5f0eb;       /* Warm ivory base */
+  --secondary-color: #e8d5c8;     /* Soft peach */
+  
+  /* Text and accents */
+  --text-color: #5a4e42;          /* Warm dark brown (better readability) */
+  --accent-color: #9a8f7d;        /* Muted sage green */
+  --accent-warm: #d4a373;         /* Terracotta for interactive elements */
+  
+  /* Shadows with warm undertones */
+  --shadow-light: 8px 8px 15px rgba(166, 155, 143, 0.4);
+  --shadow-dark: -8px -8px 15px rgba(255, 253, 250, 0.7);
+  --inset-shadow: inset 3px 3px 5px rgba(166, 155, 143, 0.3), 
+                 inset -3px -3px 5px rgba(255, 253, 250, 0.7);
+  
+  /* Additional cozy colors */
+  --highlight: #f8edeb;           /* Soft pink for highlights */
+  --link-color: #a78a7f;          /* Muted clay color */
+  --link-hover: #c08552;          /* Warm cinnamon */
+}
+
+/* ========== BASE STYLES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--primary-color);
+  color: var(--text-color);
+}
+
+/* ========== HEADER (NEUMORPHISM STYLE) ========== */
+.glass-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  background: var(--primary-color);
+  box-shadow: var(--shadow-light), var(--shadow-dark);
+  color: var(--text-color);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  flex-wrap: wrap;
+  border-radius: 0 0 15px 15px;
+}
+
+.left-section {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 60px;
+  width: 110px;
+  filter: drop-shadow(2px 2px 3px rgba(163, 177, 198, 0.6));
+}
+
+.app-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-color);
+  text-shadow: 1px 1px 1px rgba(255,255,255,0.5);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  transition: max-height 0.3s ease-out;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: 500;
+  padding: 8px 15px;
+  border-radius: 12px;
+  background: var(--primary-color);
+  box-shadow: var(--shadow-light), var(--shadow-dark);
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  box-shadow: var(--inset-shadow);
+  color: var(--accent-color);
+}
+
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.username {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.btn {
+  padding: 8px 16px;
+  background: var(--primary-color);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow: var(--shadow-light), var(--shadow-dark);
+  cursor: pointer;
+}
+
+.btn:hover {
+  box-shadow: var(--inset-shadow);
+}
+
+.btn.logout {
+  color: #ff4757;
+}
+
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--text-color);
+}
+
+/* ========== HOME PAGE (NEUMORPHISM STYLE) ========== */
+.home {
+  margin-top: calc(var(--header-height) + 30px);
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.post {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: var(--primary-color);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: var(--shadow-light), var(--shadow-dark);
+  transition: all 0.3s ease;
+}
+
+.post:hover {
+  transform: translateY(-5px);
+  box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.6), 
+              -12px -12px 24px rgba(255, 255, 255, 0.5);
+}
+
+.img img {
+  width: 250px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: var(--shadow-light);
+}
+
+.content {
+  flex: 1;
+}
+
+.content h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: var(--text-color);
+}
+
+.content h2 a {
+  color: var(--text-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.content h2 a:hover {
+  color: var(--accent-color);
+}
+
+.content p {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  color: var(--text-color);
+}
+
+.read-more-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background: var(--primary-color);
+  border-radius: 12px;
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-light), var(--shadow-dark);
+}
+
+.read-more-btn:hover {
+  box-shadow: var(--inset-shadow);
+}
+
+/* ========== SINGLE POST PAGE (NEUMORPHISM STYLE) ========== */
+.single {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+  flex-wrap: wrap;
+  margin-top: calc(var(--header-height) + 30px);
+  padding: 20px;
+}
+
+.single .content {
+  flex: 2;
+  background: var(--primary-color);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: var(--shadow-light), var(--shadow-dark);
+}
+
+.image {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-light);
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.user-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--shadow-light);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+}
+
+.info .author,
+.info .date {
+  font-size: 14px;
+  color: var(--text-color);
+}
+
+.single .content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-color);
+}
+
+/* ========== FOOTER (NEUMORPHISM STYLE) ========== */
+.custom-footer {
+  background: var(--primary-color);
+  color: var(--text-color);
+  padding: 30px 20px;
+  text-align: center;
+  font-size: 0.95em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 50px;
+  box-shadow: var(--shadow-light), var(--shadow-dark);
+  border-radius: 15px 15px 0 0;
+}
+
+.custom-footer p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.footer-icons {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-icons a {
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-light), var(--shadow-dark);
+  text-decoration: none;
+}
+
+.footer-icons a:hover {
+  box-shadow: var(--inset-shadow);
+  color: var(--accent-color);
+}
+
+/* style.css */
+
+/* Main background */
+.write {
+  margin-top: 100px;
+  min-height: 100vh;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #f7f5f2;
+}
+
+/* Glass container */
+.write-container.glass {
+  width: 100%;
+  max-width: 800px;
+  padding: 2rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+}
+
+/* Heading */
+.write-container h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Blog title input */
+.write-container input[type="text"] {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  outline: none;
+  font-size: 1rem;
+}
+
+/* File + Category row */
+.row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* File upload */
+.write-container input[type="file"] {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: 2px dashed rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+}
+
+/* Category dropdown */
+.write-container select {
+  flex: 1;
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  outline: none;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.toolbar button {
+  padding: 0.5rem 0.8rem;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.toolbar button:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: scale(1.05);
+}
+
+/* Editor area */
+.editor {
+  min-height: 200px;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  outline: none;
+  font-size: 1rem;
+  white-space: pre-wrap;
+}
+
+/* Publish button */
+#submitBtn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff8a00, #e52e71);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+#submitBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(229, 46, 113, 0.4);
+}
+/* ========== LOGIN & REGISTER PAGES ========== */
+.page-container {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--primary-color);
+  padding: 20px;
+}
+
+.login-content {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  z-index: 1;
+}
+
+.background {
+  position: absolute;
+  top: -50px;
+  left: -50px;
+  right: -50px;
+  bottom: -50px;
+  background: var(--primary-color);
+  border-radius: 30px;
+  z-index: -1;
+  box-shadow: var(--shadow-light), var(--shadow-dark);
+}
+
+.login-box {
+  background: var(--primary-color);
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: var(--shadow-light), var(--shadow-dark);
+  transition: all 0.3s ease;
+}
+
+.login-box:hover {
+  box-shadow: 12px 12px 24px rgba(163, 177, 198, 0.6), 
+              -12px -12px 24px rgba(255, 255, 255, 0.5);
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--text-color);
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.input-group {
+  margin-bottom: 25px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  background: var(--primary-color);
+  box-shadow: var(--inset-shadow);
+  color: var(--text-color);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  outline: none;
+  box-shadow: inset 4px 4px 8px rgba(166, 155, 143, 0.4), 
+              inset -4px -4px 8px rgba(255, 253, 250, 0.8);
+}
+
+.login-box button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  background: var(--primary-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-light), var(--shadow-dark);
+  margin-top: 10px;
+}
+
+.login-box button:hover {
+  box-shadow: var(--inset-shadow);
+  color: var(--accent-warm);
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 20px;
+  color: var(--text-color);
+}
+
+.register-link a {
+  color: var(--link-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.register-link a:hover {
+  color: var(--link-hover);
+}
+
+.error-message {
+  color: #ff4757;
+  text-align: center;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+/* ========== RESPONSIVE ADJUSTMENTS ========== */
+@media screen and (max-width: 600px) {
+  .login-box {
+    padding: 30px 20px;
+  }
+  
+  .login-box h2 {
+    font-size: 1.5rem;
+  }
+  
+  .input-group input {
+    padding: 12px;
+  }
+  
+  .login-box button {
+    padding: 12px;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .login-content {
+    padding: 0 15px;
+  }
+  
+  .background {
+    top: -30px;
+    left: -30px;
+    right: -30px;
+    bottom: -30px;
+  }
+}
+
+
+/* ========== RESPONSIVE BREAKPOINTS ========== */
+@media screen and (max-width: 900px) {
+  .single {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .glass-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .hamburger {
+    display: block;
+    align-self: flex-end;
+    margin-bottom: 10px;
+  }
+
+  .nav-links,
+  .right-section {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .nav-links.show,
+  .right-section.show {
+    display: flex;
+    background: var(--primary-color);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: var(--inset-shadow);
+  }
+
+  .post {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .img img {
+    width: 100%;
+    height: auto;
+  }
+}
